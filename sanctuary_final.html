@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanctuary — Built for Who You're Becoming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fraunces:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f4f2ee; color: #1c1c1c; -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; border-bottom: 1px solid rgba(28,28,28,0.1); }
+    .nav-logo { font-size: 14px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #1c1c1c; }
+    .nav-link { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #1c1c1c; cursor: pointer; border-bottom: 1px solid rgba(28,28,28,0.4); padding-bottom: 1px; text-decoration: none; }
+
+    /* HERO */
+    .hero { padding: 5rem 2rem 4rem; border-bottom: 1px solid rgba(28,28,28,0.1); }
+    .hero-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(28,28,28,0.4); margin-bottom: 1.75rem; }
+    h1 { font-size: 80px; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; color: #1c1c1c; }
+    h1 em { font-family: 'Fraunces', serif; font-weight: 300; font-style: italic; color: rgba(28,28,28,0.35); }
+    .hero-sub { font-size: 16px; font-weight: 400; line-height: 1.75; color: rgba(28,28,28,0.55); max-width: 520px; margin: 2rem 0 2.5rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: #1c1c1c; color: #f4f2ee; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.9rem 1.75rem; border: none; cursor: pointer; transition: opacity 0.2s; }
+    .btn-primary:hover { opacity: 0.75; }
+    .btn-ghost { background: transparent; color: #1c1c1c; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.9rem 1.75rem; border: 1px solid rgba(28,28,28,0.25); cursor: pointer; transition: all 0.2s; }
+    .btn-ghost:hover { border-color: rgba(28,28,28,0.6); }
+
+    /* STATS */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid rgba(28,28,28,0.1); }
+    .stat { padding: 2rem; border-right: 1px solid rgba(28,28,28,0.1); }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-size: 44px; font-weight: 900; letter-spacing: -0.03em; color: #1c1c1c; line-height: 1; }
+    .stat-num span { font-size: 22px; font-weight: 600; color: rgba(28,28,28,0.3); }
+    .stat-label { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(28,28,28,0.35); margin-top: 0.4rem; }
+
+    /* TICKER */
+    .ticker { overflow: hidden; background: #1c1c1c; padding: 0.7rem 0; }
+    .ticker-inner { display: flex; gap: 2.5rem; white-space: nowrap; animation: tick 28s linear infinite; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #f4f2ee; }
+    .ticker-inner span { flex-shrink: 0; }
+    @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* PILLARS */
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid rgba(28,28,28,0.1); }
+    .pillar { padding: 2.5rem 2rem; border-right: 1px solid rgba(28,28,28,0.1); }
+    .pillar:last-child { border-right: none; }
+    .pillar-icon { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(28,28,28,0.35); margin-bottom: 1rem; }
+    .pillar-title { font-size: 18px; font-weight: 800; color: #1c1c1c; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+    .pillar-body { font-size: 13px; font-weight: 400; line-height: 1.75; color: rgba(28,28,28,0.5); }
+
+    /* PREVIEW */
+    .preview { border-bottom: 1px solid rgba(28,28,28,0.1); }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; padding: 1.5rem 2rem; border-bottom: 1px solid rgba(28,28,28,0.1); }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(28,28,28,0.3); }
+    .sec-title { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1c1c1c; }
+
+    /* WORKOUT CARD */
+    .workout-card { padding: 2rem; }
+    .wk-scripture { margin-bottom: 2.5rem; text-align: center; }
+    .wk-scripture-text { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 22px; line-height: 1.5; color: #1c1c1c; margin-bottom: 0.75rem; }
+    .wk-scripture-ref { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(28,28,28,0.3); }
+    .wk-block { margin-bottom: 1.75rem; }
+    .wk-block-label { font-size: 9px; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(28,28,28,0.3); margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(28,28,28,0.08); }
+    .wk-exercises { display: flex; flex-direction: column; }
+    .wk-exercise { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0.85rem 0; border-bottom: 1px solid rgba(28,28,28,0.06); }
+    .wk-exercise:last-child { border-bottom: none; }
+    .wk-ex-name { font-size: 14px; font-weight: 600; color: #1c1c1c; }
+    .wk-ex-detail { font-size: 11px; font-weight: 500; color: rgba(28,28,28,0.35); letter-spacing: 0.04em; text-align: right; }
+
+    /* GATE */
+    .gate { background: #eeebe5; border-top: 1px solid rgba(28,28,28,0.08); border-bottom: 1px solid rgba(28,28,28,0.08); padding: 4rem 2rem; }
+    .gate-lock { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(28,28,28,0.35); margin-bottom: 1.5rem; }
+    .gate-h2 { font-size: 56px; font-weight: 900; letter-spacing: -0.03em; line-height: 0.95; color: #1c1c1c; margin-bottom: 1rem; }
+    .gate-h2 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; color: rgba(28,28,28,0.35); }
+    .gate-sub { font-size: 14px; font-weight: 400; line-height: 1.8; color: rgba(28,28,28,0.5); max-width: 440px; margin-bottom: 3rem; }
+    .gate-sub strong { font-weight: 700; color: rgba(28,28,28,0.8); }
+
+    /* FORM */
+    .form { max-width: 480px; }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+    .field { border-bottom: 1px solid rgba(28,28,28,0.12); padding: 0.9rem 0; }
+    .field.top { border-top: 1px solid rgba(28,28,28,0.12); }
+    .field input, .field select, .field textarea { background: transparent; border: none; outline: none; width: 100%; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 13px; color: #1c1c1c; }
+    .field input::placeholder, .field textarea::placeholder { color: rgba(28,28,28,0.25); font-size: 12px; }
+    .field select { -webkit-appearance: none; color: rgba(28,28,28,0.25); cursor: pointer; font-size: 12px; }
+    .field select.f { color: #1c1c1c; }
+    .field select option { background: #eeebe5; color: #1c1c1c; }
+    .field textarea { resize: none; line-height: 1.6; }
+    .goals-wrap { padding: 1.25rem 0; border-bottom: 1px solid rgba(28,28,28,0.12); }
+    .goals-hint { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(28,28,28,0.25); margin-bottom: 0.75rem; }
+    .goals-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .goal { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 12px; border: 1px solid rgba(28,28,28,0.15); cursor: pointer; background: transparent; color: rgba(28,28,28,0.4); transition: all 0.15s; border-radius: 0; }
+    .goal.on { background: #1c1c1c; color: #f4f2ee; border-color: #1c1c1c; }
+    .sbtn { margin-top: 2rem; background: #1c1c1c; color: #f4f2ee; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; border: none; padding: 1rem 2rem; cursor: pointer; transition: opacity 0.2s; width: 100%; }
+    .sbtn:hover { opacity: 0.75; }
+
+    /* UNLOCKED */
+    .unlocked { display: none; }
+    .unlocked.show { display: block; }
+    .success-bar { background: #1c1c1c; padding: 1.25rem 2rem; display: flex; align-items: center; gap: 1rem; }
+    .success-bar h3 { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #f4f2ee; }
+    .success-bar p { font-size: 11px; color: rgba(244,242,238,0.4); }
+    .unlocked-msg { padding: 3rem 2rem; border-bottom: 1px solid rgba(28,28,28,0.1); }
+    .unlocked-msg p { font-size: 15px; font-weight: 400; line-height: 1.8; color: rgba(28,28,28,0.55); max-width: 520px; }
+    .unlocked-msg p strong { font-weight: 700; color: #1c1c1c; }
+
+    /* MANIFESTO */
+    .manifesto { padding: 5rem 2rem; border-top: 1px solid rgba(28,28,28,0.1); }
+    .manifesto-q { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 44px; line-height: 1.25; color: #1c1c1c; max-width: 680px; margin-bottom: 1.5rem; }
+    .manifesto-attr { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(28,28,28,0.25); }
+
+    /* FOOTER */
+    footer { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; border-top: 1px solid rgba(28,28,28,0.1); }
+    .foot-logo { font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #1c1c1c; }
+    .foot-copy { font-size: 10px; color: rgba(28,28,28,0.25); letter-spacing: 0.06em; }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      h1 { font-size: 52px; }
+      .hero { padding: 3.5rem 1.5rem 3rem; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid rgba(28,28,28,0.1); }
+      .stat:last-child { border-bottom: none; }
+      .pillars { grid-template-columns: 1fr; }
+      .pillar { border-right: none; border-bottom: 1px solid rgba(28,28,28,0.1); }
+      .pillar:last-child { border-bottom: none; }
+      .gate-h2 { font-size: 38px; }
+      .frow { grid-template-columns: 1fr; }
+      .manifesto-q { font-size: 30px; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Sanctuary</div>
+    <a class="nav-link" href="#gate">Get Access →</a>
+  </nav>
+
+  <div class="hero">
+    <p class="hero-tag">Est. 2026</p>
+    <h1>Built for<br><em>who you're</em><br>becoming.</h1>
+    <p class="hero-sub">Sanctuary exists for the people who are done with punishment disguised as progress. We believe wellness should feel like something you choose — not something you survive. This is a space built for your body, your mind, and your spirit.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('preview').scrollIntoView({behavior:'smooth'})">See a Free Workout</button>
+      <button class="btn-ghost" onclick="document.getElementById('gate').scrollIntoView({behavior:'smooth'})">Get Full Access</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-num">6<span>wk</span></div><div class="stat-label">Structured Programming</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Pillars — Body, Mind, Spirit</div></div>
+    <div class="stat"><div class="stat-num">0<span>$</span></div><div class="stat-label">Cost to Get Started</div></div>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span>Athletic Conditioning</span><span>·</span>
+      <span>Strength Building</span><span>·</span>
+      <span>Nutrition Guidance</span><span>·</span>
+      <span>Spiritual Grounding</span><span>·</span>
+      <span>Mental Clarity</span><span>·</span>
+      <span>Community</span><span>·</span>
+      <span>Structured Programming</span><span>·</span>
+      <span>Weekly Devotionals</span><span>·</span>
+      <span>Recovery Practices</span><span>·</span>
+      <span>Athletic Conditioning</span><span>·</span>
+      <span>Strength Building</span><span>·</span>
+      <span>Nutrition Guidance</span><span>·</span>
+      <span>Spiritual Grounding</span><span>·</span>
+      <span>Mental Clarity</span><span>·</span>
+      <span>Community</span><span>·</span>
+      <span>Structured Programming</span><span>·</span>
+      <span>Weekly Devotionals</span><span>·</span>
+      <span>Recovery Practices</span><span>·</span>
+    </div>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar">
+      <p class="pillar-icon">01 — The Body</p>
+      <p class="pillar-title">Real Strength</p>
+      <p class="pillar-body">We build programming around how your body was actually made to move — progressive, purposeful, and free from the pressure to look a certain way. Strength is a practice, not a performance.</p>
+    </div>
+    <div class="pillar">
+      <p class="pillar-icon">02 — The Mind</p>
+      <p class="pillar-title">Presence Over Perfection</p>
+      <p class="pillar-body">Sanctuary is built for the long game. We don't trade in quick fixes or shame-based motivation. We believe clarity comes from consistency — and that showing up is the whole point.</p>
+    </div>
+    <div class="pillar">
+      <p class="pillar-icon">03 — The Spirit</p>
+      <p class="pillar-title">Grounded by Design</p>
+      <p class="pillar-body">This isn't performative spirituality. It's the belief that your wellness should connect to something deeper than aesthetics. Purpose, gratitude, and rest are built into everything we do.</p>
+    </div>
+  </div>
+
+  <div class="preview" id="preview">
+    <div class="sec-head">
+      <span class="sec-label">Free Workout</span>
+      <span class="sec-title">Sample Session — Full Body</span>
+    </div>
+    <div class="workout-card">
+      <div class="wk-scripture">
+        <p class="wk-scripture-text">"I can do all things through Christ who strengthens me."</p>
+        <p class="wk-scripture-ref">Philippians 4:13</p>
+      </div>
+      <div class="wk-block">
+        <p class="wk-block-label">Warm-Up</p>
+        <div class="wk-exercises">
+          <div class="wk-exercise">
+            <span class="wk-ex-name">Treadmill walk / light jog</span>
+            <span class="wk-ex-detail">7 min · Incline 2–3%</span>
+          </div>
+        </div>
+      </div>
+      <div class="wk-block">
+        <p class="wk-block-label">Main Block</p>
+        <div class="wk-exercises">
+          <div class="wk-exercise"><span class="wk-ex-name">Goblet squat</span><span class="wk-ex-detail">3×12</span></div>
+          <div class="wk-exercise"><span class="wk-ex-name">Hip thrust</span><span class="wk-ex-detail">3×12</span></div>
+          <div class="wk-exercise"><span class="wk-ex-name">Seated cable row</span><span class="wk-ex-detail">3×12</span></div>
+          <div class="wk-exercise"><span class="wk-ex-name">Dumbbell Romanian deadlift</span><span class="wk-ex-detail">3×10</span></div>
+          <div class="wk-exercise"><span class="wk-ex-name">Dumbbell lateral raise</span><span class="wk-ex-detail">2×15</span></div>
+          <div class="wk-exercise"><span class="wk-ex-name">Plank hold</span><span class="wk-ex-detail">2×30–40 sec</span></div>
+        </div>
+      </div>
+      <div class="wk-block">
+        <p class="wk-block-label">Finisher</p>
+        <div class="wk-exercises">
+          <div class="wk-exercise"><span class="wk-ex-name">Hip abductor machine</span><span class="wk-ex-detail">2×20</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gate" id="gate">
+    <p class="gate-lock">🔒 Full Program Locked</p>
+    <h2 class="gate-h2">Ready to<br><em>go deeper?</em></h2>
+    <p class="gate-sub">Drop your info below and we'll reach out with everything you need to get started — pricing, program details, and what's coming next from Sanctuary. <strong>Takes 30 seconds.</strong></p>
+    <div class="form" id="fw">
+      <div class="frow">
+        <div class="field top"><input type="text" id="fn" placeholder="First name" /></div>
+        <div class="field top"><input type="text" id="fln" placeholder="Last name" /></div>
+      </div>
+      <div class="field"><input type="email" id="fe" placeholder="Email address" /></div>
+      <div class="field"><input type="tel" id="fp" placeholder="Phone number (optional)" /></div>
+      <div class="field"><input type="text" id="fc" placeholder="City" /></div>
+      <div class="field">
+        <select id="fx" onchange="this.classList.add('f')">
+          <option value="" disabled selected>Fitness experience level</option>
+          <option>Complete beginner</option>
+          <option>Some experience (1–2 years)</option>
+          <option>Intermediate (2–4 years)</option>
+          <option>Advanced (4+ years)</option>
+        </select>
+      </div>
+      <div class="goals-wrap">
+        <p class="goals-hint">Your goals — select all that apply</p>
+        <div class="goals-grid">
+          <button class="goal" onclick="this.classList.toggle('on')">Build Strength</button>
+          <button class="goal" onclick="this.classList.toggle('on')">Lose Weight</button>
+          <button class="goal" onclick="this.classList.toggle('on')">Mental Clarity</button>
+          <button class="goal" onclick="this.classList.toggle('on')">Better Habits</button>
+          <button class="goal" onclick="this.classList.toggle('on')">Nutrition</button>
+          <button class="goal" onclick="this.classList.toggle('on')">Spiritual Growth</button>
+          <button class="goal" onclick="this.classList.toggle('on')">Consistency</button>
+          <button class="goal" onclick="this.classList.toggle('on')">Community</button>
+        </div>
+      </div>
+      <div class="field" style="border-bottom: 1px solid rgba(28,28,28,0.12);">
+        <textarea id="fm" rows="2" placeholder="Anything else we should know?"></textarea>
+      </div>
+      <button class="sbtn" onclick="handleSubmit()">Get Full Access →</button>
+    </div>
+  </div>
+
+  <div class="unlocked" id="ul">
+    <div class="success-bar">
+      <h3>You're in. Welcome to Sanctuary.</h3>
+      <p>We'll be in touch shortly with next steps.</p>
+    </div>
+    <div class="unlocked-msg">
+      <p>We've got your info and we'll reach out soon with program details, pricing, and what's coming next. In the meantime — <strong>go run that sample session.</strong> It's a good place to start.</p>
+    </div>
+  </div>
+
+  <div class="manifesto">
+    <p class="manifesto-q">"We believe in the practice of discipline as devotion — and steady progress over performative perfection."</p>
+    <p class="manifesto-attr">— The Sanctuary Way</p>
+  </div>
+
+  <footer>
+    <div class="foot-logo">Sanctuary</div>
+    <p class="foot-copy">© 2026 Sanctuary Fitness. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function handleSubmit() {
+      const name = document.getElementById('fn').value.trim();
+      const email = document.getElementById('fe').value.trim();
+      if (!name || !email) {
+        alert('Please enter your name and email to continue.');
+        return;
+      }
+      document.getElementById('fw').style.display = 'none';
+      document.getElementById('ul').classList.add('show');
+      document.getElementById('ul').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
